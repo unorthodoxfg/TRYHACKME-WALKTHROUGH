@@ -117,3 +117,97 @@ type: webhacking
 - In a response, it’s where the server puts the content that the user requested (like a webpage or API data).
 
 **HTTP REQUEST**
+- An HTTP request is what a user sends to a web server to interact with a web application and make something happen
+- Since these requests are often the first point of contact between the user and the web server, knowing how they work is super important
+- especially if you’re into cyber security.
+
+![alt text](screenshot/image3.png)
+
+- Imagine an HTTP request showing the key parts like the method (e.g., GET or POST), path (e.g., /login), and version (e.g., HTTP/1.1)
+- These elements make up the basics of how a client (user) communicates with a server.
+
+-- Request Line --
+- The request line (or start line) is the first part of an HTTP request and tells the server what kind of request it’s dealing with
+- It has three main parts: the HTTP method, the URL path, and the HTTP version.
+- Example: METHOD /path HTTP/version
+
+-- HTTP Methods --
+- The HTTP method tells the server what action the user wants to perform on the resource identified by the URL path
+
+1. GET
+-  Used to fetch data from the server without making any changes
+-  Make sure you’re only exposing data the user is allowed to see
+-  Avoid putting sensitive info like tokens or passwords in GET requests since they can show up as plaintext.
+
+2. POST
+-  Sends data to the server, usually to create or update something. 
+-  Always validate and clean the input to avoid attacks like SQL injection or XSS.
+
+3. PUT 
+-  Replaces or updates something on the server
+-  Make sure the user is authorised to make changes before accepting the request.
+
+4. DELETE
+-  Removes something from the server
+-  Just like with PUT, make sure only authorised users can delete resources.
+
+5. PATCH 
+-  Updates part of a resource.
+-  It’s useful for making small changes without replacing the whole thing, but always validate the data to avoid inconsistencies
+
+6. HEAD
+-  Works like GET but only retrieves headers, not the full content.
+-  It’s handy for checking metadata without downloading the full response.
+
+7. OPTIONS
+-  Tells you what methods are available for a specific resource, helping clients understand what they can do with the server.
+
+8. TRACE
+-  Similar to OPTIONS, it shows which methods are allowed, often for debugging.
+-  Many servers disable it for security reasons.
+
+9. CONNECT
+-  Used to create a secure connection, like for HTTPS.
+-   It’s not as common but is critical for encrypted communication.
+
+**HTTP VERSION**
+1. HTTP/0.9 (1991) The first version, only supported GET requests.
+2. HTTP/1.0 (1996) Added headers and better support for different types of content, improving caching.
+3. HTTP/1.1 (1997) Brought persistent connections, chunked transfer encoding, and better caching. It’s still widely used today.
+4. HTTP/2 (2015)   Introduced features like multiplexing, header compression, and prioritisation for faster performance
+5. HTTP/3 (2022)  Built on HTTP/2, but uses a new protocol (QUIC) for quicker and more secure connections
+
+**HTTP REQUEST : HEADER AND BODY**
+
+--Common Request Headers--
+
+![alt text](screenshot/image4.png)
+
+-- Request Body --
+- HTTP requests such as POST and PUT, where data is sent to the web server as opposed to requested from the web server, the data is located inside the HTTP Request Body
+- The formatting of the data can take many forms, but some common ones are URL Encoded, Form Data, JSON, or XML
+
+1. URL Encoded (application/x-www-form-urlencoded)
+-  A format where data is structured in pairs of key and value where (key=value). Multiple pairs are separated by an (&) symbol, such as key1=value1&key2=value2. Special characters are percent-encoded.
+ 
+ ![alt text](screenshot/image5.png)
+
+ 2. Form Data (multipart/form-data)
+ - Allow multipe data blocks to be sent where each block is separated 
+ - The boundary string is the defined header of the request itself. 
+ - This type of formatting can be used to send binary data, such as when uploading files or images to a web server.
+
+ ![alt text](screenshot/image6.png)
+
+3. JSON (application/json)
+- In this format, the data can be sent using the JSON (JavaScript Object Notation) structure.
+-  Data is formatted in pairs of name : value. Multiple pairs are separated by commas, all contained within curly braces { }
+
+![alt text](screenshot/image7.png)
+
+4. XML (apllication/xml)
+- In XML formatting, data is structured inside labels called tags, which have an opening and closing.
+- These labels can be nested within each other
+- You can see in the example below the opening and closing of the tags to send details about a user called Aleksandra.
+
+![alt text](screenshot/image8.png)
