@@ -6,31 +6,27 @@ type: webhacking
 
 ## 1. Front End
 
-The front end is the part of a web application that users interact with. It typically uses HTML, CSS, and JavaScript.
+The front end is the part of a web application that users interact with. It is commonly built with HTML, CSS, and JavaScript.
 
-### HTML (HyperText Markup Language)
+### HTML
 
-- Provides the structure and content of a web page.
-- Uses elements and tags to instruct the browser on what to display.
+HyperText Markup Language (HTML) provides the structure and content of a web page. It uses elements and tags to instruct the browser on what to display.
 
-### CSS (Cascading Style Sheets)
+### CSS
 
-- Controls the visual appearance of HTML elements.
-- Defines colours, fonts, spacing, layout, and other presentation rules.
+Cascading Style Sheets (CSS) control the visual appearance of HTML elements, including colours, fonts, spacing, and layout.
 
 ### JavaScript
 
-- Adds interactive and dynamic behaviour to a web page.
-- Allows the browser to make decisions and update content based on user actions or application logic.
+JavaScript adds interactive and dynamic behaviour to a web page. It can update content and make decisions based on user actions or application logic.
 
 ## 2. Back End
 
-The back end contains the server-side components that are not directly visible in the browser but are required for the application to work.
+The back end contains server-side components that are not directly visible in the browser but are required for the application to operate.
 
 ### Database
 
-- Stores, modifies, and retrieves application data.
-- A web application may use a database to store user preferences or account information.
+A database stores, modifies, and retrieves application data, such as account details and user preferences.
 
 ### Infrastructure
 
@@ -42,10 +38,9 @@ Common infrastructure components include:
 - Networking devices
 - Supporting software
 
-### WAF (Web Application Firewall)
+### Web Application Firewall
 
-- An optional security component that filters potentially dangerous requests.
-- Helps protect the web server and application from malicious traffic.
+A Web Application Firewall (WAF) is an optional security component that filters potentially dangerous requests. It helps protect the web server and application from malicious traffic.
 
 ## 3. URLs
 
@@ -55,83 +50,90 @@ A URL (Uniform Resource Locator) is a web address used to identify and access re
 
 ### URL Components
 
+| Component | Purpose |
+|---|---|
+| Scheme | Specifies the protocol used to access the resource. |
+| User | May contain login information, although this is uncommon and insecure. |
+| Host | Identifies the website or server. |
+| Port | Specifies the network port used to communicate with the server. |
+| Path | Identifies a specific resource or page. |
+| Query string | Sends search terms or form values after `?`. |
+| Fragment | Points to a section of the page after `#`. |
+
 #### Scheme
 
-- Specifies the protocol used to access the resource.
-- Common schemes include:
-  - `http://` - HyperText Transfer Protocol
-  - `https://` - HTTP Secure
-- HTTPS encrypts communication and provides protection against interception.
+Common schemes include:
+
+- `http://` - HyperText Transfer Protocol
+- `https://` - HTTP Secure
+
+HTTPS encrypts communication and provides protection against interception.
 
 #### User
 
-- Some URLs may contain login information, usually a username.
-- This practice is uncommon and insecure because credentials in a URL may be exposed in logs or browser history.
+Some URLs may contain login information, usually a username. This is uncommon and insecure because credentials in a URL may appear in logs or browser history.
 
 #### Host or Domain
 
-- Identifies the website or server being accessed.
-- Domain names are unique and are registered through domain registrars.
-- **Typosquatting:** A malicious domain that resembles a legitimate domain with a small spelling difference.
-- Typosquatted domains are commonly used in phishing attacks.
+The host identifies the website or server being accessed.
+
+Domain names are unique and are registered through domain registrars.
+
+**Typosquatting** uses a malicious domain that resembles a legitimate domain with a small spelling difference. These domains are commonly used in phishing attacks.
 
 #### Port
 
-- Specifies the network port used to communicate with the server.
-- The default ports are:
-  - `80` for HTTP
-  - `443` for HTTPS
-- Valid port numbers range from `1` to `65,535`.
+The port identifies the network port used by the server.
+
+| Protocol | Default Port |
+|---|---:|
+| HTTP | `80` |
+| HTTPS | `443` |
+
+Valid port numbers range from `1` to `65,535`.
 
 #### Path
 
-- Identifies a specific resource or page on the server.
-- Sensitive resources should be protected by access controls and authentication.
+The path identifies a specific resource or page on the server. Sensitive resources should be protected by authentication and access controls.
 
 #### Query String
 
-- Appears after a `?` in the URL.
-- Commonly contains search terms or form values.
-- It should be validated and encoded securely to prevent injection attacks.
-- Example: `/search?q=web`
+The query string begins after `?` and commonly contains search terms or form values:
+
+```text
+/search?q=web
+```
+
+Query values should be validated and safely encoded to help prevent injection attacks.
 
 #### Fragment
 
-- Appears after a `#` in the URL.
-- Points to a specific section of a webpage.
-- This value is not normally sent to the server.
+The fragment begins after `#` and points to a specific section of a webpage. It is not normally sent to the server.
 
 ## 4. HTTP Messages
 
 HTTP messages are packets of data exchanged between a client and a web server.
 
-The two main types are:
-
-- **HTTP request:** Sent by the client to trigger an action or request a resource.
-- **HTTP response:** Sent by the server in reply to a request.
+| Message | Purpose |
+|---|---|
+| HTTP request | Sent by the client to request or change a resource. |
+| HTTP response | Sent by the server in reply to a request. |
 
 ![HTTP message example](screenshot/image2.png)
 
 ### Structure of an HTTP Message
 
-An HTTP message contains the following parts:
+An HTTP message contains:
 
 1. **Start line**
-   - Introduces the message.
-   - In a request, it describes the HTTP method, path, and HTTP version.
-   - In a response, it describes the HTTP version, status code, and reason phrase.
-
+   - In a request, it contains the method, path, and HTTP version.
+   - In a response, it contains the HTTP version, status code, and reason phrase.
 2. **Headers**
    - Key-value pairs that provide additional information.
-   - Examples include content type, authentication, caching, and security settings.
-
 3. **Empty line**
    - Separates the headers from the body.
-
 4. **Body**
-   - Contains the data sent with the message.
-   - A request body may contain user input or uploaded data.
-   - A response body may contain webpage content or API data.
+   - Contains data sent with the message.
 
 ## 5. HTTP Requests
 
@@ -168,7 +170,7 @@ GET /login HTTP/1.1
 | `PUT` | Replaces or updates an existing resource. |
 | `DELETE` | Removes a resource. |
 | `PATCH` | Applies a partial update to a resource. |
-| `HEAD` | Returns only response headers, not the body. |
+| `HEAD` | Returns response headers only. |
 | `OPTIONS` | Lists communication options for a resource. |
 | `TRACE` | Performs a diagnostic loop-back request. |
 | `CONNECT` | Establishes a tunnel, commonly used for HTTPS. |
@@ -179,7 +181,7 @@ GET /login HTTP/1.1
 - Protect against SQL injection and cross-site scripting (XSS).
 - Do not place passwords or tokens in URLs or `GET` requests.
 - Restrict `PUT`, `PATCH`, and `DELETE` operations to authorised users.
-- Disable unsafe or unnecessary HTTP methods when they are not required.
+- Disable unsafe or unnecessary HTTP methods.
 
 ## 6. HTTP Versions
 
@@ -195,15 +197,15 @@ GET /login HTTP/1.1
 
 ![Common request headers](screenshot/image4.png)
 
-The body is commonly used in `POST` and `PUT` requests to send data to the server. The format is identified by the `Content-Type` header.
+The body is commonly used in `POST` and `PUT` requests to send data to the server. The `Content-Type` header identifies the body's format.
 
 ### URL-Encoded Data
 
 **Content-Type:** `application/x-www-form-urlencoded`
 
 - Represents data as key-value pairs.
-- Multiple pairs are separated with `&`.
-- Special characters are percent-encoded.
+- Separates multiple pairs with `&`.
+- Percent-encodes special characters.
 
 **Example:**
 
@@ -218,7 +220,7 @@ key1=value1&key2=value2
 **Content-Type:** `multipart/form-data`
 
 - Sends multiple data blocks in one request.
-- Each block is separated by a boundary defined in the request header.
+- Separates blocks with a boundary defined in the request header.
 - Supports binary data, including file and image uploads.
 
 ![Multipart form-data example](screenshot/image6.png)
@@ -228,8 +230,8 @@ key1=value1&key2=value2
 **Content-Type:** `application/json`
 
 - Uses JavaScript Object Notation.
-- Data is represented as name-value pairs inside curly braces.
-- Multiple pairs are separated by commas.
+- Represents data as name-value pairs inside curly braces.
+- Separates pairs with commas.
 
 **Example:**
 
@@ -262,17 +264,17 @@ key1=value1&key2=value2
 
 ### Status Line
 
-The first line of an HTTP response is the status line. It contains:
-
-1. **HTTP version**
-2. **Status code** - A three-digit number describing the result.
-3. **Reason phrase** - A short human-readable explanation.
-
-**Format:**
+The first line of an HTTP response is the status line:
 
 ```http
 HTTP/version Status-Code Reason-Phrase
 ```
+
+It contains:
+
+1. **HTTP version**
+2. **Status code** - A three-digit number describing the result.
+3. **Reason phrase** - A short human-readable explanation.
 
 ### Status Code Categories
 
@@ -295,15 +297,109 @@ HTTP/version Status-Code Reason-Phrase
 | `500` | Internal Server Error | The server encountered an unexpected error. |
 
 ## 9. HTTP Response Headers and Body
-- When a web server responds to an HTTP request, it includes HTTP response headers, which are basically key-value pairs
-- These headers provide important info about the response and tell the client (usually the browser) how to handle it.
-- Picture an example of an HTTP response with the headers highlighted
-- Key headers like Content-Type, Content-Length, and Date give us important details about the response the server sends back.
 
-![alt text](screenshot/image9.png)
+HTTP response headers are key-value pairs included with the server's response. They provide information about the response and tell the client how to handle it.
 
--- Required Response Header --
-- Some response headers are crucial for making sure the HTTP response works properly
--  They provide essential info that both the client and server need to process everything correctly.
+![HTTP response headers](screenshot/image9.png)
 
-1. 
+### Required Response Headers
+
+| Header | Purpose | Example |
+|---|---|---|
+| `Date` | Indicates when the server generated the response. | `Date: Fri, 23 Aug 2024 10:43:21 GMT` |
+| `Content-Type` | Identifies the response format and character set. | `Content-Type: text/html; charset=utf-8` |
+| `Server` | Identifies the server software. This information may be removed or obscured for security. | `Server: nginx` |
+
+### Common Response Headers
+
+| Header | Purpose | Example |
+|---|---|---|
+| `Set-Cookie` | Sends a cookie to the client for storage and use in future requests. | `Set-Cookie: sessionId=38af1337es7a8` |
+| `Cache-Control` | Controls how the response may be cached and for how long. | `Cache-Control: max-age=600` |
+| `Location` | Specifies the destination of a redirect response. | `Location: /index.html` |
+
+For secure session cookies, consider flags such as `Secure`, `HttpOnly`, and `SameSite`.
+
+Cache responses containing sensitive information appropriately, for example with `no-cache` or `no-store`.
+
+Validate and sanitize values used in redirect locations. Unvalidated user-controlled redirect destinations can lead to open redirect vulnerabilities.
+
+### Response Body
+
+The response body contains the actual response data, such as HTML, JSON, images, or other media.
+
+Sanitize and escape user-generated content before including it in the response to help prevent injection attacks such as XSS.
+
+## 10. Security Headers
+
+HTTP security headers add protections against attacks including XSS, clickjacking, and MIME-type sniffing.
+
+The [Security Headers](https://securityheaders.io/) service can analyse the security headers exposed by a website.
+
+### Content-Security-Policy
+
+Content-Security-Policy (CSP) provides a way to specify the domains and sources from which the browser may load content.
+
+**Example:**
+
+```http
+Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.tryhackme.com; style-src 'self'
+```
+
+| Directive | Purpose |
+|---|---|
+| `default-src 'self'` | Allows content only from the current website by default. |
+| `script-src 'self' https://cdn.tryhackme.com` | Allows scripts from the current website and TryHackMe's CDN. |
+| `style-src 'self'` | Allows stylesheets only from the current website. |
+
+The `self` keyword represents the same origin as the website.
+
+### Strict-Transport-Security
+
+HTTP Strict Transport Security (HSTS) ensures that browsers connect to the website over HTTPS.
+
+**Example:**
+
+```http
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+```
+
+| Directive | Purpose |
+|---|---|
+| `max-age` | Sets the HSTS duration in seconds. |
+| `includeSubDomains` | Applies the HSTS policy to subdomains. |
+| `preload` | Allows the website to be submitted for inclusion in browser preload lists. |
+
+Preload lists allow browsers to enforce HTTPS before a user's first visit.
+
+### X-Content-Type-Options
+
+The `X-Content-Type-Options` header prevents browsers from guessing or sniffing a resource's MIME type.
+
+**Example:**
+
+```http
+X-Content-Type-Options: nosniff
+```
+
+`nosniff` instructs the browser to use the declared `Content-Type` instead of guessing a MIME type.
+
+### Referrer-Policy
+
+`Referrer-Policy` controls how much referrer information the browser sends to another server when the user follows a link or makes a request.
+
+| Policy | Behavior |
+|---|---|
+| `no-referrer` | Sends no referrer information. |
+| `same-origin` | Sends referrer information only for requests to the same origin. |
+| `strict-origin` | Sends only the origin while using HTTPS-to-HTTPS connections. |
+| `strict-origin-when-cross-origin` | Sends the full URL for same-origin requests and only the origin for cross-origin HTTPS requests. |
+
+**Examples:**
+
+```http
+Referrer-Policy: no-referrer
+Referrer-Policy: same-origin
+Referrer-Policy: strict-origin
+Referrer-Policy: strict-origin-when-cross-origin
+```
