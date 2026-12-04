@@ -1,213 +1,306 @@
-# webbasics
-
 ---
 type: webhacking
 ---
 
-**Front End**
-- considered similiar to surface of the planet
-- user interact with it and use a number of technologies such as html,css and javascript
+# Web Application Basics
 
-1. HTML (Hypertext Markup Language)
--  foundational aspect of web applications
--  set of instruction or code that instruct web browser on what to display and how to display it
--  could e compared to simple organism living on the planet
+## 1. Front End
 
-2. CSS (Cascading Style Sheet)
--  describes a standard appearance
--  such as certain colours,types of text, and layout
+The front end is the part of a web application that users interact with. It typically uses HTML, CSS, and JavaScript.
 
-3. JS (JavaScript)
--  web application front end  enables more complex activity in web browser
--  more advanced set of instruction that allows choices and decision to be made on what to display
--  can be considered the brain of an advanced organism
+### HTML (HyperText Markup Language)
 
-**Back End**
--  The Back End of a web application is things you don’t see within a web browser but are important for the web application to work.
+- Provides the structure and content of a web page.
+- Uses elements and tags to instruct the browser on what to display.
 
-1. database
--  where information can be stored,modified and retrieved
--  a web application may want to store and retrieve information about a visitors preferences
+### CSS (Cascading Style Sheets)
 
-2. infrastructure
--  web applicants such as web servers,application server,storage,networking devices,other software
+- Controls the visual appearance of HTML elements.
+- Defines colours, fonts, spacing, layout, and other presentation rules.
 
-3. WAF ( web application firewall)
--  optional component for web application
--  it helps filter out dangerous request away from the Web Server
--  provide element of protection 
+### JavaScript
 
-**URL (Uniform Resource Locator)**
-- web address that lets you access all kinds of online content
-- wether webpage,a video,a photo or other media
+- Adds interactive and dynamic behaviour to a web page.
+- Allows the browser to make decisions and update content based on user actions or application logic.
 
---anatomy of URL--
+## 2. Back End
 
-![alt text](screenshot/image1.png)
+The back end contains the server-side components that are not directly visible in the browser but are required for the application to work.
 
-- url is being made up of several part,each playing different roles
+### Database
 
--- Scheme --
-- protocol used to access the website
-- most common are HTTP ( Hypertext Transfer Protocol) and HTTPS ( Hypertext Transfer Protocol) and HTTPS ( Secured )
-- HTTPS are used for added protection
+- Stores, modifies, and retrieves application data.
+- A web application may use a database to store user preferences or account information.
 
--- User --
-- Some URLs can include a user’s login details (usually a username) for sites that require authentication
-- happens mostly in URLs that need credentials to access certain resources.
-- it’s rare nowadays because putting login details in the URL isn’t very safe
-- it can expose sensitive information, which is a security risk.
+### Infrastructure
 
--- Host/Domain --
-- host or domain is the most important part of the URL because it tells you which website you’re accessing. 
-- Every domain name has to be unique and is registered through domain registrars
-- From a security standpoint, look for domain names that appear almost like real ones but have small differences (this is called typosquatting)
-- These fake domains are often used in phishing attacks to trick people into giving up sensitive info.
+Common infrastructure components include:
 
--- Port --
-- port number helps direct your browser to the right service on the web server
-- It’s like telling the server which doorway to use for communication.
-- Port numbers range from 1 to 65,535, but the most common are 80 for HTTP and 443 for HTTPS
+- Web servers
+- Application servers
+- Storage
+- Networking devices
+- Supporting software
 
--- Path -- 
-- The path points to the specific file or page on the server that you’re trying to access
-- like a roadmap that shows the browser where to go
-- Websites need to secure these paths to make sure only authorised users can access sensitive resources
+### WAF (Web Application Firewall)
 
--- Query String --
-- The query string is the part of the URL that starts with a question mark 
-- often used for things like search terms or form inputs
-- users can modify these query strings, it’s important to handle them securely to prevent attacks like injections, where malicious code could be added.
+- An optional security component that filters potentially dangerous requests.
+- Helps protect the web server and application from malicious traffic.
 
--- Fragment --
-- fragment starts with a hash symbol (#) and helps point to a specific section of a webpage
-- like jumping directly to a particular heading or table
-- Users can modify this too, so like with query strings, it’s important to check and clean up any data here to avoid issues like injection attacks
+## 3. URLs
 
-**HTTP MESSAGES**
-- HTTP messages are packets of data exchanged between a user (the client) and the web server
-- messages are very important for understanding how web applications work 
-- because they show how users' requests and the server's responses are communicated
-- Imagine an example of an HTTP Request and an HTTP Response, where you can see key parts like the method, URL, headers, and status codes. These are what make the client-server interaction possible.
+A URL (Uniform Resource Locator) is a web address used to identify and access resources such as webpages, images, videos, and API endpoints.
 
--- Type of HTTP messages --
-1. HTTP Requests: Sent by the user to trigger actions on the web application.
-2. HTTP Responses: Sent by the server in response to the user’s request.
+![URL anatomy](screenshot/image1.png)
 
-![alt text](screenshot/image2.png)
+### URL Components
 
--- StartLine --
-- The start line is like the introduction of the message
-- It tells you what kind of message is being sent—whether it's a request from the user or a response from the server
-- This line also gives important details about how the message should be handled.
+#### Scheme
 
--- Headers --
-- Headers are made up of key-value pairs that provide extra information about the HTTP message
-- They give instructions to both the client and the server handling the request or response
-- These headers cover all sorts of things, like security, content types, and more, making sure everything goes smoothly in the communication.
+- Specifies the protocol used to access the resource.
+- Common schemes include:
+  - `http://` - HyperText Transfer Protocol
+  - `https://` - HTTP Secure
+- HTTPS encrypts communication and provides protection against interception.
 
--- Empty Line --
-- The empty line is a little divider that separates the header from the body
-- It’s essential because it shows where the headers stop and where the actual content of the message begins.
-- Without this empty line, the message might get messed up, and the client or server could misinterpret it, causing error
+#### User
 
--- Body --
-- The body is where the actual data is stored
-- Body might include data the user wants to send to the server
-- In a response, it’s where the server puts the content that the user requested (like a webpage or API data).
+- Some URLs may contain login information, usually a username.
+- This practice is uncommon and insecure because credentials in a URL may be exposed in logs or browser history.
 
-**HTTP REQUEST**
-- An HTTP request is what a user sends to a web server to interact with a web application and make something happen
-- Since these requests are often the first point of contact between the user and the web server, knowing how they work is super important
-- especially if you’re into cyber security.
+#### Host or Domain
 
-![alt text](screenshot/image3.png)
+- Identifies the website or server being accessed.
+- Domain names are unique and are registered through domain registrars.
+- **Typosquatting:** A malicious domain that resembles a legitimate domain with a small spelling difference.
+- Typosquatted domains are commonly used in phishing attacks.
 
-- Imagine an HTTP request showing the key parts like the method (e.g., GET or POST), path (e.g., /login), and version (e.g., HTTP/1.1)
-- These elements make up the basics of how a client (user) communicates with a server.
+#### Port
 
--- Request Line --
-- The request line (or start line) is the first part of an HTTP request and tells the server what kind of request it’s dealing with
-- It has three main parts: the HTTP method, the URL path, and the HTTP version.
-- Example: METHOD /path HTTP/version
+- Specifies the network port used to communicate with the server.
+- The default ports are:
+  - `80` for HTTP
+  - `443` for HTTPS
+- Valid port numbers range from `1` to `65,535`.
 
--- HTTP Methods --
-- The HTTP method tells the server what action the user wants to perform on the resource identified by the URL path
+#### Path
 
-1. GET
--  Used to fetch data from the server without making any changes
--  Make sure you’re only exposing data the user is allowed to see
--  Avoid putting sensitive info like tokens or passwords in GET requests since they can show up as plaintext.
+- Identifies a specific resource or page on the server.
+- Sensitive resources should be protected by access controls and authentication.
 
-2. POST
--  Sends data to the server, usually to create or update something. 
--  Always validate and clean the input to avoid attacks like SQL injection or XSS.
+#### Query String
 
-3. PUT 
--  Replaces or updates something on the server
--  Make sure the user is authorised to make changes before accepting the request.
+- Appears after a `?` in the URL.
+- Commonly contains search terms or form values.
+- It should be validated and encoded securely to prevent injection attacks.
+- Example: `/search?q=web`
 
-4. DELETE
--  Removes something from the server
--  Just like with PUT, make sure only authorised users can delete resources.
+#### Fragment
 
-5. PATCH 
--  Updates part of a resource.
--  It’s useful for making small changes without replacing the whole thing, but always validate the data to avoid inconsistencies
+- Appears after a `#` in the URL.
+- Points to a specific section of a webpage.
+- This value is not normally sent to the server.
 
-6. HEAD
--  Works like GET but only retrieves headers, not the full content.
--  It’s handy for checking metadata without downloading the full response.
+## 4. HTTP Messages
 
-7. OPTIONS
--  Tells you what methods are available for a specific resource, helping clients understand what they can do with the server.
+HTTP messages are packets of data exchanged between a client and a web server.
 
-8. TRACE
--  Similar to OPTIONS, it shows which methods are allowed, often for debugging.
--  Many servers disable it for security reasons.
+The two main types are:
 
-9. CONNECT
--  Used to create a secure connection, like for HTTPS.
--   It’s not as common but is critical for encrypted communication.
+- **HTTP request:** Sent by the client to trigger an action or request a resource.
+- **HTTP response:** Sent by the server in reply to a request.
 
-**HTTP VERSION**
-1. HTTP/0.9 (1991) The first version, only supported GET requests.
-2. HTTP/1.0 (1996) Added headers and better support for different types of content, improving caching.
-3. HTTP/1.1 (1997) Brought persistent connections, chunked transfer encoding, and better caching. It’s still widely used today.
-4. HTTP/2 (2015)   Introduced features like multiplexing, header compression, and prioritisation for faster performance
-5. HTTP/3 (2022)  Built on HTTP/2, but uses a new protocol (QUIC) for quicker and more secure connections
+![HTTP message example](screenshot/image2.png)
 
-**HTTP REQUEST : HEADER AND BODY**
+### Structure of an HTTP Message
 
---Common Request Headers--
+An HTTP message contains the following parts:
 
-![alt text](screenshot/image4.png)
+1. **Start line**
+   - Introduces the message.
+   - In a request, it describes the HTTP method, path, and HTTP version.
+   - In a response, it describes the HTTP version, status code, and reason phrase.
 
--- Request Body --
-- HTTP requests such as POST and PUT, where data is sent to the web server as opposed to requested from the web server, the data is located inside the HTTP Request Body
-- The formatting of the data can take many forms, but some common ones are URL Encoded, Form Data, JSON, or XML
+2. **Headers**
+   - Key-value pairs that provide additional information.
+   - Examples include content type, authentication, caching, and security settings.
 
-1. URL Encoded (application/x-www-form-urlencoded)
--  A format where data is structured in pairs of key and value where (key=value). Multiple pairs are separated by an (&) symbol, such as key1=value1&key2=value2. Special characters are percent-encoded.
- 
- ![alt text](screenshot/image5.png)
+3. **Empty line**
+   - Separates the headers from the body.
 
- 2. Form Data (multipart/form-data)
- - Allow multipe data blocks to be sent where each block is separated 
- - The boundary string is the defined header of the request itself. 
- - This type of formatting can be used to send binary data, such as when uploading files or images to a web server.
+4. **Body**
+   - Contains the data sent with the message.
+   - A request body may contain user input or uploaded data.
+   - A response body may contain webpage content or API data.
 
- ![alt text](screenshot/image6.png)
+## 5. HTTP Requests
 
-3. JSON (application/json)
-- In this format, the data can be sent using the JSON (JavaScript Object Notation) structure.
--  Data is formatted in pairs of name : value. Multiple pairs are separated by commas, all contained within curly braces { }
+An HTTP request is sent by a client to a web server to request or change a resource.
 
-![alt text](screenshot/image7.png)
+![HTTP request example](screenshot/image3.png)
 
-4. XML (apllication/xml)
-- In XML formatting, data is structured inside labels called tags, which have an opening and closing.
-- These labels can be nested within each other
-- You can see in the example below the opening and closing of the tags to send details about a user called Aleksandra.
+### Request Line
 
-![alt text](screenshot/image8.png)
+The request line contains:
+
+1. HTTP method
+2. URL path
+3. HTTP version
+
+**Format:**
+
+```http
+METHOD /path HTTP/version
+```
+
+**Example:**
+
+```http
+GET /login HTTP/1.1
+```
+
+### HTTP Methods
+
+| Method | Purpose |
+|---|---|
+| `GET` | Retrieves data without modifying it. |
+| `POST` | Sends data to create or update a resource. |
+| `PUT` | Replaces or updates an existing resource. |
+| `DELETE` | Removes a resource. |
+| `PATCH` | Applies a partial update to a resource. |
+| `HEAD` | Returns only response headers, not the body. |
+| `OPTIONS` | Lists communication options for a resource. |
+| `TRACE` | Performs a diagnostic loop-back request. |
+| `CONNECT` | Establishes a tunnel, commonly used for HTTPS. |
+
+### Security Considerations
+
+- Validate and sanitize all user input.
+- Protect against SQL injection and cross-site scripting (XSS).
+- Do not place passwords or tokens in URLs or `GET` requests.
+- Restrict `PUT`, `PATCH`, and `DELETE` operations to authorised users.
+- Disable unsafe or unnecessary HTTP methods when they are not required.
+
+## 6. HTTP Versions
+
+| Version | Year | Overview |
+|---|---:|---|
+| HTTP/0.9 | 1991 | Basic implementation that supported only `GET`. |
+| HTTP/1.0 | 1996 | Added headers and support for different content types. |
+| HTTP/1.1 | 1997 | Added persistent connections, chunked transfer encoding, and improved caching. |
+| HTTP/2 | 2015 | Added multiplexing, header compression, and request prioritisation. |
+| HTTP/3 | 2022 | Uses QUIC to improve speed and connection reliability. |
+
+## 7. HTTP Request Headers and Body
+
+![Common request headers](screenshot/image4.png)
+
+The body is commonly used in `POST` and `PUT` requests to send data to the server. The format is identified by the `Content-Type` header.
+
+### URL-Encoded Data
+
+**Content-Type:** `application/x-www-form-urlencoded`
+
+- Represents data as key-value pairs.
+- Multiple pairs are separated with `&`.
+- Special characters are percent-encoded.
+
+**Example:**
+
+```text
+key1=value1&key2=value2
+```
+
+![URL-encoded request example](screenshot/image5.png)
+
+### Multipart Form Data
+
+**Content-Type:** `multipart/form-data`
+
+- Sends multiple data blocks in one request.
+- Each block is separated by a boundary defined in the request header.
+- Supports binary data, including file and image uploads.
+
+![Multipart form-data example](screenshot/image6.png)
+
+### JSON
+
+**Content-Type:** `application/json`
+
+- Uses JavaScript Object Notation.
+- Data is represented as name-value pairs inside curly braces.
+- Multiple pairs are separated by commas.
+
+**Example:**
+
+```json
+{
+  "username": "Aleksandra"
+}
+```
+
+![JSON request example](screenshot/image7.png)
+
+### XML
+
+**Content-Type:** `application/xml`
+
+- Uses opening and closing tags to represent data.
+- Tags may be nested.
+
+**Example:**
+
+```xml
+<user>
+  <name>Aleksandra</name>
+</user>
+```
+
+![XML request example](screenshot/image8.png)
+
+## 8. HTTP Responses
+
+### Status Line
+
+The first line of an HTTP response is the status line. It contains:
+
+1. **HTTP version**
+2. **Status code** - A three-digit number describing the result.
+3. **Reason phrase** - A short human-readable explanation.
+
+**Format:**
+
+```http
+HTTP/version Status-Code Reason-Phrase
+```
+
+### Status Code Categories
+
+| Category | Range | Meaning |
+|---|---:|---|
+| Informational | `100-199` | The server received part of the request and expects the rest. |
+| Successful | `200-299` | The request was processed successfully. |
+| Redirection | `300-399` | The resource moved or another action is required. |
+| Client Error | `400-499` | The request contains an error or is not authorised. |
+| Server Error | `500-599` | The server failed while processing a valid request. |
+
+### Common Status Codes
+
+| Code | Reason Phrase | Meaning |
+|---:|---|---|
+| `100` | Continue | The server is ready for the remaining request body. |
+| `200` | OK | The request succeeded. |
+| `301` | Moved Permanently | The resource moved to a new URL. |
+| `404` | Not Found | The requested resource could not be found. |
+| `500` | Internal Server Error | The server encountered an unexpected error. |
+
+## 9. HTTP Response Headers and Body
+
+The response header provides metadata such as the content type, length, caching rules, cookies, and security settings.
+
+The response body contains the requested resource or data, such as:
+
+- HTML webpage content
+- JSON or XML API data
+- Images
+- Downloadable files
